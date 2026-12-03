@@ -195,6 +195,7 @@ tbody td:last-child{color:var(--text);font-weight:700}
   border:1px solid var(--line-2);color:var(--text-3);font-weight:500;text-transform:none;
 }
 /* ---- legenda das camadas ---- */
+.legenda[hidden],.podio[hidden]{display:none}
 .legenda{display:flex;flex-wrap:wrap;gap:7px 18px;margin:0 0 15px;font-size:11.5px;color:var(--text-2)}
 .legenda span{display:inline-flex;align-items:center}
 .legenda i{display:inline-block;width:16px;height:11px;margin-right:7px;border-radius:2px;flex:none}
@@ -256,7 +257,7 @@ footer li::marker{color:var(--red-deep)}
 
 const CONFIG = {
   titulo:   "Relatório de Farm",
-  periodo:  "26/11 a 01/12/2026",
+  periodo:  "a partir de 02/12/2026",
   parcial:  true,   // true mostra o selo "Parcial". Troque para false quando fechar.
 
   // Meta por jogador. Deixe metaDiaria em null enquanto não souber o alvo.
@@ -278,111 +279,44 @@ const CONFIG = {
 
 const ENTREGAS = [
 // jogador                tag       data           projétil  pólvora  espoleta  destino                           status         dup
-  ["João Trem",           "#1661",  "2026-11-26",     570,    570,    380, "Jesus Malverde (GR)",           "confirmado"],
-  ["João Trem",           "#1661",  "2026-11-26",    1800,    900,    600, "Jesus Malverde (GR)",           "confirmado"],
-  ["João Trem",           "#1661",  "2026-11-26",    1800,    900,    600, "Jesus Malverde (GR)",           "confirmado"],
-  ["João Trem",           "#1661",  "2026-11-27",    1840,    920,    600, "Jesus Malverde (GR)",           "confirmado"],
-  ["João Trem",           "#1661",  "2026-11-27",    1800,    900,    600, "Jesus Malverde (GR)",           "confirmado"],
-  ["João Trem",           "#1661",  "2026-11-27",    1886,    943,    600, "Caio BigMac",                   "confirmado"],
-  ["João Trem",           "#1661",  "2026-11-27",    1840,    920,    600, "Jesus Malverde (GR)",           "confirmado"],
-  ["João Trem",           "#1661",  "2026-11-27",    1794,    897,    585, "Gabriel SquirtleBigMac",        "confirmado"],
-  ["João Trem",           "#1661",  "2026-11-28",    1242,   1242,    810, "Aprovado em revisão",           "confirmado"],
-  ["João Trem",           "#1661",  "2026-11-28",    1242,   1242,    810, "Aprovado em revisão",           "confirmado"],
-  ["João Trem",           "#1661",  "2026-11-28",    1288,   1288,    840, "Aprovado em revisão",           "confirmado"],
-
-  ["Mjotta Delariva",     "#2199",  "2026-11-26",     780,    780,    520, "Jesus Malverde (GR)",           "confirmado"],
-  ["Mjotta Delariva",     "#2199",  "2026-11-27",    2000,   2000,   2000, "Gabriel SquirtleBigMac",        "confirmado"],
-  ["Mjotta Delariva",     "#2199",  "2026-11-27",    5428,   2714,   1770, "Caio BigMac",                   "confirmado"],
-  ["Mjotta Delariva",     "#2199",  "2026-11-28",    2691,   1173,   1385, "Caio BigMac",                   "confirmado"],
-  ["Mjotta Delariva",     "#2199",  "2026-12-01",    2460,   1230,    820, "Aprovado em revisão",           "confirmado"],
-  ["Mjotta Delariva",     "#2199",  "2026-12-01",    2070,   1035,    690, "Aprovado em revisão",           "confirmado"],
-
-  ["Rogerin Bulbassaur",  "#1437",  "2026-11-26",     420,    420,    280, "Gabriel SquirtleBigMac",        "confirmado"],
-  ["Rogerin Bulbassaur",  "#1437",  "2026-11-26",    1950,    975,    650, "Maria Bigmac / Gabriel",        "confirmado"],
-  ["Rogerin Bulbassaur",  "#1437",  "2026-11-26",    1950,    975,    650, "Deco Charmander",               "confirmado"],
-  ["Rogerin Bulbassaur",  "#1437",  "2026-11-26",    1770,    885,    590, "Gabriel SquirtleBigMac",        "confirmado"],
-  ["Rogerin Bulbassaur",  "#1437",  "2026-11-26",    1770,    885,    590, "Bonny BigMac",                  "confirmado"],
-  ["Rogerin Bulbassaur",  "#1437",  "2026-11-27",    1932,    966,    630, "Maria Bigmac",                  "confirmado"],
-  ["Rogerin Bulbassaur",  "#1437",  "2026-11-28",    1932,    966,    630, "Caio BigMac",                   "confirmado"],
-  ["Rogerin Bulbassaur",  "#1437",  "2026-11-28",    1748,    874,    570, "Caio BigMac",                   "confirmado"],
-  ["Rogerin Bulbassaur",  "#1437",  "2026-12-01",    1770,    885,    590, "Aprovado em revisão",           "confirmado"],
-
-  ["Sasu BigBig",         "#1737",  null,            2805,   1800,   1200, "Bonny BigMac",                  "confirmado"],
-  ["Sasu BigBig",         "#1737",  "2026-11-27",    5715,   1905,   1270, "Jesus Malverde (GR)",           "confirmado"],
-  ["Sasu BigBig",         "#1737",  "2026-11-27",    1702,    851,    555, "Aprovado em revisão",           "confirmado"],
-  ["Sasu BigBig",         "#1737",  "2026-11-27",    3956,   1978,   1290, "Jesus Malverde (GR)",           "confirmado"],
-
-  ["Vini Teriyaki",       "#4264",  "2026-11-26",     690,    690,    460, "Bonny BigMac",                  "confirmado"],
-  ["Vini Teriyaki",       "#4264",  "2026-11-26",    1770,    960,    640, "Bonny BigMac",                  "confirmado"],
-  ["Vini Teriyaki",       "#4264",  "2026-11-26",    1380,    690,    460, "Bonny BigMac",                  "confirmado"],
-  ["Vini Teriyaki",       "#4264",  "2026-11-27",    1410,    705,    470, "Bonny BigMac",                  "confirmado"],
-  ["Vini Teriyaki",       "#4264",  "2026-11-27",    1472,    736,    480, "Aprovado em revisão",           "confirmado"],
-  ["Vini Teriyaki",       "#4264",  "2026-11-28",    1472,    736,    480, "Bonny BigMac",                  "confirmado"],
-
-  ["Reizinho Bololo",     "#510",   null,           11309,      0,   5020, "Não informado",                 "confirmado"],
-
-  ["Vinícius Starkov",    "#4299",  null,            1932,    966,    630, "Não informado",                 "confirmado"],
-  ["Vinícius Starkov",    "#4299",  null,            1472,    736,    480, "Não informado",                 "confirmado"],
-
-  ["Theuzz NoRisk",       "#1889",  "2026-11-26",     810,    810,    540, "Bonny BigMac",                  "confirmado"],
-  ["Theuzz NoRisk",       "#1889",  "2026-11-27",     960,    480,    300, "Gabriel SquirtleBigMac",        "confirmado"],
-  ["Theuzz NoRisk",       "#1889",  "2026-11-27",     713,    713,    465, "Gabriel SquirtleBigMac",        "confirmado"],
-  ["Theuzz NoRisk",       "#1889",  "2026-11-27",     736,    736,    480, "Deco Charmander",               "confirmado"],
-  ["Theuzz NoRisk",       "#1889",  "2026-11-27",     828,    828,    540, "Deco Charmander",               "confirmado"],
-  ["Theuzz NoRisk",       "#1889",  "2026-11-27",     230,    230,    150, "Deco Charmander",               "confirmado"],
-  ["Theuzz NoRisk",       "#1889",  "2026-11-27",     759,    759,    495, "Deco Charmander",               "confirmado"],
-  ["Theuzz NoRisk",       "#1889",  "2026-11-28",      92,     92,     80, "Deco Charmander",               "confirmado"],
-
-  ["Dubay Peleseth",      "#1921",  null,             885,    885,    590, "Não informado",                 "confirmado"],
-  ["Dubay Peleseth",      "#1921",  null,             915,    915,    610, "Não informado",                 "confirmado"],
-
-  ["Izzy White",          "#1827",       null,           12964,  12964,   9030, "Não informado",                 "confirmado"],
-  ["Escobar Ponha",       "#3276",       null,            3476,   3476,   1770, "Não informado",                 "confirmado"],
-  ["Lara Hitsugaya",      "#4181",       null,            2648,   2648,   2025, "Não informado",                 "confirmado"],
-  ["Hitsuy",              "#5310",       null,            2116,   2116,   1395, "Não informado",                 "confirmado"],
+  ["Mjotta Delariva",     "#2199",  "2026-12-02",    4020,   2010,   1340, "Aprovado em revisão",                 "confirmado"],
+  ["Sasu BigBig",         "#1737",  "2026-12-02",    4650,   2325,      0, "Jesus Malverde (GR)",           "confirmado"],
+  ["Rogerin Bulbassaur",  "#1437",  "2026-12-02",    1890,    945,    630, "Gabriel SquirtleBigMac",        "confirmado"],
+  ["Rogerin Bulbassaur",  "#1437",  "2026-12-02",     630,    315,    210, "Gabriel SquirtleBigMac",        "confirmado"],
+  ["Rogerin Bulbassaur",  "#1437",  "2026-12-02",    1890,    945,    630, "Aprovado em revisão",                 "confirmado"],
+  ["Izzy White",          "#1827",  "2026-12-02",    2010,   1005,    670, "Gabriel SquirtleBigMac",        "confirmado"],
+  ["Izzy White",          "#1827",  "2026-12-02",    2010,   1005,    670, "Deco Charmander",               "confirmado"],
+  ["Reizinho Bololo",     "#510",   "2026-12-02",    3870,   1935,   1290, "Caio BigMac",                   "confirmado"],
+  ["Escobar Silva",       "#3276",  "2026-12-02",    1920,    960,    640, "Gabriel SquirtleBigMac",        "confirmado"],
 ];
 
 /* Entregas que não são munição. Deixe a lista vazia ([]) se não houver. */
-const INSUMOS = [
-  { jogador:"Vini Teriyaki", data:"23/11", item:"Fungo Ergot",      qtd:320 },
-  { jogador:"Vini Teriyaki", data:"23/11", item:"Ácido Lisérgico",  qtd:320 },
-  { jogador:"Vini Teriyaki", data:"23/11", item:"Frasco de Vidro",  qtd:640 },
-];
-const VENDAS = [
-  { jogador:"Vini Teriyaki", data:"26/11", descricao:"Dinheiro sujo entregue a Caio BigMac", valor:340748 },
-];
+const INSUMOS = [];
+const VENDAS = [];
 
 /* Membros sem entrega de itens no período. Entram na tabela e no ranking com 0,
    com a observação ao lado. quitado:true = não conta como devendo a meta. */
+/* Elenco do clã. Quem não tiver entrega no ENTREGAS aparece aqui com 0.
+   Assim que a primeira entrega do membro for lançada, ele sai daqui sozinho.
+   quitado:true marca quem pagou a meta por fora (buff, etc.) e não deve constar como devendo. */
 const SEM_ENTREGA = [
-  { jogador:"Daniel", tag:"#4783", nota:"Meta paga pelo buff de farm 48h", quitado:true },
-  { jogador:"Ontre",  tag:"#3051", nota:"Sem entrega registrada" }
+  { jogador:"João Trem",           tag:"#1661",  nota:"Não entregou em 02/12" },
+  { jogador:"Vini Teriyaki",       tag:"#4264",  nota:"Não entregou em 02/12" },
+  { jogador:"Ontre",               tag:"#3051",  nota:"Não entregou em 02/12" },
+  { jogador:"Lara Hitsugaya",      tag:"#4181",  nota:"Não entregou em 02/12" },
+  { jogador:"Hitsuy",              tag:"#5310",  nota:"Não entregou em 02/12" },
+  { jogador:"Theuzz NoRisk",       tag:"#1889",  nota:"Não entregou em 02/12" },
+  { jogador:"Dubay Peleseth",      tag:"#1921",  nota:"Não entregou em 02/12" },
+  { jogador:"Danna White",         tag:"",       nota:"Não entregou em 02/12" },
+  { jogador:"Vinícius Starkov",    tag:"#4299",  nota:"Sem informação de 02/12" },
+  { jogador:"Daniel",              tag:"#4783",  nota:"Sem informação de 02/12" },
 ];
 
 /* Textos das caixas de observação. Adicione ou remova linhas à vontade. */
-const NOTAS = [
-  { titulo:"Dados faltando", itens:[
-    "Sasu BigBig — entrega de 27/11 07:44 veio só com print, sem quantidade. Não contabilizada.",
-    "Sasu BigBig — a entrega para Bonny BigMac veio sem data.",
-    "Reizinho Bololo — único sem Frasco de Pólvora no print. Nos demais a pólvora acompanha os projéteis de perto.",
-    "Theuzz NoRisk — no print de 27/11 22:11 aparecem dois tiles de projétil (480 cada); nos outros sete aparece um só. Se um segundo tile ficou fora do enquadramento nesses, o total dele está subestimado. Vale repetir os prints sem corte.",
-    "Dubay Peleseth — os dois prints mostram um tile de projétil só, mesmo caso do Theuzz.",
-    "Theuzz NoRisk — as 8 entregas têm gerente marcado (Bonny, Gabriel e Deco), e os 8 valores são todos diferentes entre si: não há duplicata.",
-    
-    "Izzy White, Escobar Ponha, Lara Hitsugaya e Hitsuy — vieram como “pólvora e projétil: X”. Li como X de pólvora E X de projétil. Sem data e sem gerente marcado."
-  ]},
-  { titulo:"Justificativas registradas", itens:[
-    "Mjotta Delariva — não farmou em 30/11, liberado pelo Frames. Entregou dobrado em 01/12.",
-    "Rogerin Bulbassaur — ausente em 29 e 30/11, avisou que só retornaria na segunda.",
-    "As entregas que ficaram sem gerente na hora (baú, autoentrega ou sem print) foram revisadas e aprovadas. Por isso o relatório está com zero pendências.",
-    "Caio BigMac emitiu aviso de meta em atraso em 01/12 para Mjotta e Rogerin. A meta é diária e acumula."
-  ]},
-  { titulo:"Conferências feitas", itens:[
-    "Rogerin postou o fechamento dele do dia 26/11 e bate exatamente com a soma dos registros.",
-    "No fechamento dos 8 registros ele somou Sub 6.525 e total 25.007; o correto é 6.526 e 25.008. Usamos o valor correto.",
-    "Lotes de 966/630 e 736/480 aparecem em jogadores diferentes. Provável tamanho padrão de rota, mas vale conferir se nenhum print foi atribuído ao jogador errado."
-  ]}
-];
+/* Caixas de observação. Vazio = a seção inteira some do site.
+   Para voltar, é só preencher:
+   { titulo:"A conferir", itens:["primeira observação", "segunda"] }  */
+const NOTAS = [];
 
 /* ════════ FIM DOS DADOS — daqui para baixo é só o motor do relatório ════════ */
 </script>
@@ -390,7 +324,7 @@ const NOTAS = [
 <div class="wrap">
   <div class="head">
     <h1 id="titulo">Relatório de Farm</h1>
-    <span class="badge warn" id="selo-parcial" hidden>Parcial — faltam jogadores</span>
+    <span class="badge warn" id="selo-parcial" hidden>Período em andamento</span>
     <span class="badge" id="selo-periodo"></span>
   </div>
   <p class="lede" id="lede"></p>
@@ -440,7 +374,7 @@ const NOTAS = [
     <div class="scroll"><table id="t-dup"></table></div>
   </section>
 
-  <section>
+  <section id="sec-notas">
     <h2>Observações e justificativas</h2>
     <div class="notes" id="notas"></div>
   </section>
@@ -517,7 +451,10 @@ agrupa(linhas, function(r){ return r.jogador; }).forEach(function(rs, jogador){
   o.conf  = o.total - o.risco - o.pend;
   porJogador.push(o);
 });
+var jaTem = {};
+porJogador.forEach(function(r){ jaTem[r.jogador] = true; });
 (typeof SEM_ENTREGA !== "undefined" ? SEM_ENTREGA : []).forEach(function(m){
+  if(jaTem[m.jogador]) return;
   var o = { jogador:m.jogador, tag:m.tag || "", registros:0, total:0,
             conf:0, pend:0, risco:0, nota:m.nota || "", quitado:!!m.quitado };
   CAMPOS.forEach(function(c){ o[c] = 0; });
@@ -708,14 +645,14 @@ function barrasH(alvo, dados, campoRot, campoVal, tipFn, aria, opts){
 
     if(opts.posicao){
       var pos = svgEl("text", { x: numW, y: y + bh/2 + .5, "text-anchor":"end",
-        "dominant-baseline":"middle", fill: i === 0 ? cRed : cor("--text-3"),
+        "dominant-baseline":"middle", fill: (i === 0 && d[campoVal] > 0) ? cRed : cor("--text-3"),
         "font-size": 12, "font-weight": 800, "font-style":"italic" });
       pos.textContent = d.pos;
       svg.appendChild(pos);
     }
 
     var rot = svgEl("text", { x: mL - 12, y: y + bh/2, "text-anchor":"end",
-      "dominant-baseline":"middle", fill: i === 0 && opts.posicao ? cRed : cTxt,
+      "dominant-baseline":"middle", fill: (i === 0 && opts.posicao && d[campoVal] > 0) ? cRed : cTxt,
       "font-size": fs, "font-weight": pesoRot });
     rot.textContent = corta(d[campoRot], rotW, fs, pesoRot);
     svg.appendChild(rot);
@@ -851,6 +788,7 @@ var ORDINAL = ["", "1º", "2º", "3º"];
 function podio(){
   var alvo = document.getElementById("podio");
   alvo.replaceChildren();
+  alvo.hidden = !porJogador.length || !porJogador[0].total;
   porJogador.slice(0,3).forEach(function(r,i){
     var c = el("div","pod p" + (i+1));
     c.appendChild(el("div","num", String(i+1)));
@@ -861,15 +799,23 @@ function podio(){
     tot.appendChild(el("small", null, "itens"));
     c.appendChild(tot);
     var falta = i === 0 ? null : porJogador[i-1].total - r.total;
-    c.appendChild(el("div","gap", i === 0
-      ? (porJogador.length > 1 ? n(r.total - porJogador[1].total) + " à frente do 2º" : "sem concorrência")
-      : "faltam " + n(falta) + " para o " + ORDINAL[i]));
+    var txtGap;
+    if(!porJogador[0].total)      txtGap = "placar zerado";
+    else if(i === 0)              txtGap = porJogador.length > 1
+                                    ? n(r.total - porJogador[1].total) + " à frente do 2º"
+                                    : "sem concorrência";
+    else if(falta === 0)          txtGap = "empatado com o " + ORDINAL[i];
+    else                          txtGap = "faltam " + n(falta) + " para o " + ORDINAL[i];
+    c.appendChild(el("div","gap", txtGap));
     alvo.appendChild(c);
   });
 
   var d = document.getElementById("disputa");
   d.replaceChildren();
-  if(porJogador.length > 1){
+  if(!porJogador.length || !porJogador[0].total){
+    d.append(el("span","fogo","Período novo. "),
+             document.createTextNode("Ninguém pontuou ainda — a primeira entrega assume a liderança."));
+  } else if(porJogador.length > 1){
     var dif = porJogador[0].total - porJogador[1].total;
     d.append(
       el("span","fogo","Disputa aberta: "),
@@ -893,7 +839,10 @@ function monta(){
   var lede = document.getElementById("lede");
   lede.replaceChildren();
   function bold(s){ return el("b", null, s); }
-  lede.append(
+  if(!totalGeral){
+    lede.append("Período aberto com ", bold(String(porJogador.length)),
+      " membros no elenco. Nenhuma entrega lançada ainda — assim que a primeira cair, o ranking se monta sozinho.");
+  } else lede.append(
     bold(n(totalGeral)), " itens entregues por ",
     bold(String(porJogador.length)), " jogadores em ",
     bold(String(linhas.length)), " registros. Na frente está ",
@@ -988,6 +937,8 @@ function monta(){
 
   var notas = document.getElementById("notas");
   notas.replaceChildren();
+  document.getElementById("sec-notas").hidden =
+    !NOTAS.some(function(g){ return g.itens && g.itens.length; });
   NOTAS.forEach(function(g){
     if(!g.itens || !g.itens.length) return;
     var d = el("div","note");
